@@ -1,0 +1,347 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #0B0B0D;
+    color: #FFFFFF;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    border-bottom: 2px solid #9B4DFF;
+    gap: 15px;
+    transition: all 0.3s ease; /* necesario para animación */
+}
+
+/* ================= IMPLEMENTACIÓN: SCROLL HEADER ================= */
+.header.scrolled {
+    background: rgba(11, 11, 13, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 20px rgba(155, 77, 255, 0.4);
+    transform: scale(0.98);
+}
+
+/* LOGO */
+.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #9B4DFF;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex: 1;
+}
+
+.nav a {
+    color: #EDE6F7;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    background: rgba(155, 77, 255, 0.2);
+    color: #9B4DFF;
+}
+
+/* SEARCH */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #15151A;
+    border-radius: 30px;
+    padding: 8px 14px;
+    border: 1px solid #9B4DFF;
+}
+
+.search input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 140px;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ================= BREADCRUMBS ================= */
+
+.breadcrumbs {
+    width: 100%;
+    padding: 12px 40px;
+    background: linear-gradient(
+        to right,
+        rgba(155, 77, 255, 0.15),
+        rgba(155, 77, 255, 0.02)
+    );
+    font-size: 14px;
+    border-bottom: 1px solid rgba(155, 77, 255, 0.4);
+}
+
+.breadcrumbs span {
+    color: #C8B5E6;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    height: 70vh;
+    background:
+        linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+        url("../assets/Blossom Hero.png") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+}
+
+/* ================= IMPLEMENTACIÓN: BOTÓN CTA ================= */
+.cta {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #9B4DFF;
+    border: none;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* Hover más notorio */
+.cta:hover {
+    transform: scale(1.2) rotate(-1deg);
+    box-shadow: 0 10px 25px rgba(155, 77, 255, 0.7);
+    background: linear-gradient(45deg, #9B4DFF, #C77DFF);
+}
+
+/* Click */
+.cta:active {
+    transform: scale(1.05);
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    display: flex;
+    width: 100%;
+    gap: 30px;
+    padding: 40px;
+}
+
+.content {
+    flex: 1;
+}
+
+.sidebar {
+    min-width: 260px;
+    background: #15151A;
+    padding: 20px;
+    border-left: 3px solid #9B4DFF;
+}
+
+/* ================= IMPLEMENTACIÓN: BOTÓN "VER MÁS" ================= */
+article button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid #9B4DFF;
+    color: #9B4DFF;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+article button:hover {
+    background: #9B4DFF;
+    color: white;
+    box-shadow: 0 0 15px rgba(155, 77, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+/* ================= IMPLEMENTACIÓN: MOSTRAR/OCULTAR ================= */
+.hidden {
+    display: none;
+}
+
+.show {
+    display: block;
+    margin-top: 10px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= IMPLEMENTACIÓN: CARRUSEL ================= */
+.carrusel {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 250px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(155, 77, 255, 0.3);
+    border: 2px solid rgba(155, 77, 255, 0.3);
+}
+
+.carrusel img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    opacity: 0;
+    transform: scale(1.1);
+    transition: all 0.6s ease;
+}
+
+.carrusel img.activo {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+}
+
+/* Botones del carrusel */
+.carrusel + button,
+.carrusel + button + button {
+    margin: 10px 5px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #15151A;
+    color: #9B4DFF;
+    border: 1px solid #9B4DFF;
+    transition: all 0.3s ease;
+}
+
+.carrusel + button:hover,
+.carrusel + button + button:hover {
+    background: #9B4DFF;
+    color: white;
+    box-shadow: 0 0 10px rgba(155, 77, 255, 0.7);
+    transform: scale(1.1);
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px;
+    border-top: 2px solid #9B4DFF;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-wrap: nowrap;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #0B0B0D;
+        padding: 20px 0;
+        z-index: 100;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .search {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .search input {
+        width: 100%;
+        max-width: 160px;
+    }
+
+    .main {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 3px solid #9B4DFF;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .breadcrumbs {
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .search input {
+        max-width: 120px;
+    }
+}

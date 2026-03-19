@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Blossom Web Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div href="index.html" class="logo">
+            <img src="assets/Blossom Logo.jpeg" alt="Blossom Logo">
+        </div>
+        <nav class="nav" id="navMenu">
+            <a href="#">Inicio</a>
+            <a href="#">Eventos</a>
+            <a href="#">Boletos</a>
+            <a href="#">Merch</a>
+            <a href="#">Historia</a>
+            <a href="#">Contrataciones</a>
+        </nav>
+        <div class="search">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar...">
+        </div>
+        <div class="hamburger" id="hamburger">
+            ☰
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <span>Inicio</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vive la experiencia Blossom</h1>
+            <p>Acceso exclusivo a eventos, boletos y merch oficial.</p>
+            <button class="cta">Suscribirse ahora</button>
+        </div>
+    </section>
+
+    <main class="main">
+
+        <section class="content">
+
+            <article>
+                <h2>Próximos Eventos</h2>
+                <ul>
+                    <li>SJR – 17 de enero - Taco'n Madre Bar</li>
+                    <li>SJR – 28 de Febrero - Taco'n Madre Bar</li>
+                    <li>Qro - 31 de marzo - Rock 'n Ribs</li>
+                    <li>SJR - 31 de abril - Nu Metal Fest Foro</li>
+                </ul>
+            </article>
+
+            <br><br>
+
+            <!-- ================= IMPLEMENTACIÓN: MOSTRAR/OCULTAR ================= -->
+            <article>
+                <h2>Venta de Boletos</h2>
+                <p>Compra segura con acceso anticipado.</p>
+                <button onclick="toggleBoletos()">Ver más</button>
+
+                <div id="infoBoletos" class="hidden">
+                    <p>Preventa exclusiva disponible. Incluye acceso VIP.</p>
+                </div>
+            </article>
+
+            <br><br>
+
+            <article>
+                <h2>Merch Oficial</h2>
+                <p>Ediciones limitadas y colecciones exclusivas.</p>
+            </article>
+
+            <br><br>
+
+            <article>
+                <h2>Historia de la Banda</h2>
+                <p>Solo otra banda tratando de dejar una marca</p>
+            </article>
+
+            <br><br>
+
+            <!-- ================= IMPLEMENTACIÓN: CARRUSEL ================= -->
+            <article>
+                <h2>Galería</h2>
+
+                <div class="carrusel">
+                    <img src="assets/Blossom Hero.png" class="activo">
+                    <img src="assets/Blossom Logo.jpeg">
+                    <img src="assets/Blossom Hero.png">
+                </div>
+
+                <button onclick="anterior()">Anterior</button>
+                <button onclick="siguiente()">Siguiente</button>
+            </article>
+
+        </section>
+
+        <aside class="sidebar">
+            <h3>Noticias</h3>
+            <br><br>
+            <ul>
+                <li>Entusiasmados de nuestra participacion en el Nu Metal Fest</li>
+                <li>Busquen nuestros stikers oficiales regados por todo SJR</li>
+                <li>Atentos!!!! Proximo album en desarrollo</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        <div>
+            <h4>Redes sociales</h4>
+            <br>
+            <p>Instagram: blossomrockband.__.official</p>
+            <br>
+            <p>Facebook: Blossom Banda Rock</p>
+        </div>
+
+        <div>
+            <h4>Legal</h4>
+            <br>
+            <p>Privacidad</p>
+            <p>Términos</p>
+        </div>
+
+        <div>
+            <h4>Sitio</h4>
+            <br>
+            <a href="#">Eventos</a>
+            <a href="#">Merch</a>
+            <a href="#">Contrataciones</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
